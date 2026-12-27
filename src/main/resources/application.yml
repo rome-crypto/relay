@@ -1,0 +1,38 @@
+relay:
+  data-dir: ${RELAY_DATA_DIR:relay-data}
+  origin: ${RELAY_ORIGIN:https://relay.invalid}
+  allow-insecure-loopback: ${RELAY_ALLOW_INSECURE_LOOPBACK:false}
+  secure-cookie: ${RELAY_SECURE_COOKIE:true}
+  login-lifetime: ${RELAY_LOGIN_LIFETIME:12h}
+  max-sessions: ${RELAY_MAX_SESSIONS:8}
+  tmux: ${RELAY_TMUX:tmux}
+  project-root: ${RELAY_PROJECT_ROOT:${user.home}}
+server:
+  address: 127.0.0.1
+  port: 8080
+  forward-headers-strategy: none
+  shutdown: graceful
+  tomcat:
+    max-connections: 128
+    accept-count: 32
+    connection-timeout: 5s
+    max-http-form-post-size: 4KB
+    max-swallow-size: 4KB
+  servlet:
+    session:
+      timeout: 30m
+      tracking-modes: cookie
+      cookie:
+        name: RELAY_SESSION
+        http-only: true
+        secure: ${relay.secure-cookie:true}
+        same-site: strict
+spring:
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 8s
+  mvc:
+    problemdetails:
+      enabled: true
